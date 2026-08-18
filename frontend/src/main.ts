@@ -120,8 +120,12 @@ function suggestSoPhieu() {
 }
 
 function vatTuTooltip(v: VatTu) {
-  const ton = Number(v.so_luong) <= 0 ? "Hết hàng" : `Tồn kho: ${v.so_luong}`;
-  return [v.nhan_hieu && `Nhãn hiệu: ${v.nhan_hieu}`, v.quy_cach && `Quy cách: ${v.quy_cach}`, v.pham_chat && `Phẩm chất: ${v.pham_chat}`, ton]
+  return [
+    v.nhan_hieu && `Nhãn hiệu: ${v.nhan_hieu}`,
+    v.quy_cach && `Quy cách: ${v.quy_cach}`,
+    v.pham_chat && `Phẩm chất: ${v.pham_chat}`,
+    `Tồn kho: ${v.so_luong}`,
+  ]
     .filter(Boolean)
     .join("\n");
 }
@@ -321,11 +325,8 @@ function userName(users: User[], id: string) {
 function vatTuOptions(selected: string) {
   const opts = state.vatTu
     .map((v) => {
-      const hetHang = Number(v.so_luong) <= 0;
-      const label = hetHang ? `${v.ma_so} — ${v.ten_hang} (hết hàng)` : `${v.ma_so} — ${v.ten_hang}`;
-      const disabled = hetHang ? " disabled" : "";
       const sel = v.id === selected ? " selected" : "";
-      return `<option value="${v.id}"${sel}${disabled}>${label}</option>`;
+      return `<option value="${v.id}"${sel}>${v.ma_so} — ${v.ten_hang}</option>`;
     })
     .join("");
   return `<option value="">-- chọn vật tư --</option>${opts}`;
@@ -376,12 +377,6 @@ function onRowChange(e: Event) {
   if (field === "vat_tu_id") {
     const vt = state.vatTu.find((v) => v.id === target.value);
     if (vt) {
-      if (Number(vt.so_luong) <= 0) {
-        state.rows[i].vat_tu_id = "";
-        renderRows();
-        renderTong();
-        return;
-      }
       state.rows[i] = {
         vat_tu_id: vt.id,
         ten_hang: vt.ten_hang,
