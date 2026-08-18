@@ -1,0 +1,301 @@
+:root {
+  --text: #111827;
+  --muted: #6b7280;
+  --border: #d1d5db;
+  --bg: #f3f4f6;
+  --card: #fff;
+  --primary: #2563eb;
+  --danger: #b91c1c;
+  --ok: #166534;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.4;
+}
+
+.app {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  max-width: 1440px;
+  margin: 24px auto;
+  padding: 0 16px 40px;
+}
+
+.app:has(#side:not([hidden])) {
+  grid-template-columns: 1fr 280px;
+}
+
+h1 {
+  margin: 0 0 20px;
+  font-size: 22px;
+}
+
+.form {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px 24px 24px;
+}
+
+fieldset {
+  border: 0;
+  margin: 0 0 20px;
+  padding: 0;
+}
+
+legend {
+  font-weight: 600;
+  margin-bottom: 12px;
+  padding: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 16px;
+}
+
+.grid .span-2 {
+  grid-column: 1 / -1;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  color: #374151;
+}
+
+.lbl {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 13px;
+  color: #374151;
+}
+
+.readonly {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #f9fafb;
+  min-height: 38px;
+}
+
+.detail-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.detail-head h1 {
+  margin: 0;
+}
+
+input,
+select {
+  font: inherit;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #fff;
+}
+
+input:focus,
+select:focus {
+  outline: 2px solid #93c5fd;
+  border-color: var(--primary);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+th,
+td {
+  border: 1px solid var(--border);
+  padding: 6px;
+  vertical-align: middle;
+}
+
+th {
+  background: #f9fafb;
+  font-weight: 600;
+  text-align: left;
+}
+
+td input,
+td select {
+  width: 100%;
+}
+
+td.num input {
+  text-align: right;
+}
+
+td.vat-tu {
+  position: relative;
+  min-width: 220px;
+}
+
+td.vat-tu[data-tip]:hover::after {
+  content: attr(data-tip);
+  position: absolute;
+  left: 8px;
+  top: calc(100% + 4px);
+  z-index: 20;
+  max-width: 280px;
+  padding: 8px 10px;
+  background: #111827;
+  color: #fff;
+  font-size: 12px;
+  line-height: 1.45;
+  white-space: pre-line;
+  border-radius: 6px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.18);
+  pointer-events: none;
+}
+
+td.ro {
+  text-align: right;
+  white-space: nowrap;
+}
+
+tr.warn {
+  background: #fffbeb;
+}
+
+.row-actions {
+  margin: 8px 0 0;
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+.total strong {
+  font-size: 16px;
+}
+
+.bang-chu {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+button {
+  font: inherit;
+  font-size: 14px;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  background: #fff;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+button.primary {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+  font-weight: 600;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+button.danger {
+  background: transparent;
+  border: none;
+  color: var(--danger);
+  padding: 0 4px;
+}
+
+.msg {
+  font-size: 14px;
+}
+
+.msg.ok {
+  color: var(--ok);
+}
+
+.msg.err {
+  color: var(--danger);
+}
+
+.side h2 {
+  font-size: 15px;
+  margin: 0 0 10px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 12px;
+  border-radius: 8px;
+}
+
+.card ul {
+  margin: 0;
+  padding: 0;
+}
+
+.card li {
+  list-style: none;
+  margin: 0;
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.card li:last-child {
+  border-bottom: 0;
+}
+
+.card li.active {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.card li:hover {
+  color: var(--primary);
+}
+
+@media (max-width: 960px) {
+  .app {
+    grid-template-columns: 1fr;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .grid .span-2 {
+    grid-column: auto;
+  }
+}
